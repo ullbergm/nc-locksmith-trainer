@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.1.1...v1.2.0) (2026-12-06)
+
+
+### Features
+
+* **engine:** run a mock exam against the real exam's time limit ([fb6dfcc](https://github.com/ullbergm/nc-locksmith-trainer/commit/fb6dfcc089a08200e84bc2f0cf03b1da8a9c402e))
+* **engine:** warn when a numeric answer stands out from its distractors ([fb6dfcc](https://github.com/ullbergm/nc-locksmith-trainer/commit/fb6dfcc089a08200e84bc2f0cf03b1da8a9c402e))
+
+
+### Bug Fixes
+
+* **engine:** stop auto-merge lapsing on Dependabot bumps that edit a workflow ([fb6dfcc](https://github.com/ullbergm/nc-locksmith-trainer/commit/fb6dfcc089a08200e84bc2f0cf03b1da8a9c402e))
+* sync trainer-engine v2.4.0 ([fb6dfcc](https://github.com/ullbergm/nc-locksmith-trainer/commit/fb6dfcc089a08200e84bc2f0cf03b1da8a9c402e))
+
 ## [1.1.1](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.1.0...v1.1.1) (2026-09-27)
 
 
