@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.2.0...v1.3.0) (2026-12-06)
+
+
+### Features
+
+* **engine:** bottom tab bar on phones and wider panel layouts on desktop ([9b34194](https://github.com/ullbergm/nc-locksmith-trainer/commit/9b3419458ad5a96f5ca98301b5b6f5d6306759e4))
+
+
+### Bug Fixes
+
+* sync trainer-engine v2.5.0 ([9b34194](https://github.com/ullbergm/nc-locksmith-trainer/commit/9b3419458ad5a96f5ca98301b5b6f5d6306759e4))
+
 ## [1.2.0](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.1.1...v1.2.0) (2026-12-06)
 
 
