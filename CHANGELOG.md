@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.3.0...v1.3.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **engine:** open the About page when the app loads straight at it ([4935bd5](https://github.com/ullbergm/nc-locksmith-trainer/commit/4935bd565159f21e75ad4e3ea4456f20893f2479))
+* sync trainer-engine v2.5.1 ([4935bd5](https://github.com/ullbergm/nc-locksmith-trainer/commit/4935bd565159f21e75ad4e3ea4456f20893f2479))
+
 ## [1.3.0](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.2.0...v1.3.0) (2026-12-06)
 
 
