@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -160 320 320">
+  <defs>
+    <linearGradient id="steel" x2=".6" y2="1">
+      <stop stop-color="#a0c5c4"/><stop offset=".28" stop-color="#507782"/>
+      <stop offset=".64" stop-color="#254551"/><stop offset="1" stop-color="#102731"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1=".1" x2=".85" y2="1">
+      <stop stop-color="#fff2b7"/><stop offset=".24" stop-color="#efb451"/>
+      <stop offset=".42" stop-color="#ffe7a0"/><stop offset=".75" stop-color="#bb712a"/>
+      <stop offset="1" stop-color="#ffdc78"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#a96221"/><stop offset=".25" stop-color="#f4bb56"/>
+      <stop offset=".46" stop-color="#fff4be"/><stop offset=".8" stop-color="#d9892d"/>
+      <stop offset="1" stop-color="#894714"/>
+    </linearGradient>
+    <radialGradient id="face">
+      <stop stop-color="#456c74"/><stop offset="1" stop-color="#102630"/>
+    </radialGradient>
+    <g id="bolt">
+      <circle cy="-135" r="7.5" fill="#10242c" stroke="#90a6a1" stroke-width=".7"/>
+      <path d="M-5 -138v6l5 3 5-3v-6l-5-3Z" fill="url(#brass)"/>
+      <path d="M-2.5 -133l5-4" stroke="#694627" stroke-width="1.5"/>
+    </g>
+    <g id="quarter">
+      <use href="#bolt"/><use href="#bolt" transform="rotate(30)"/><use href="#bolt" transform="rotate(60)"/>
+      <path d="M10 -135A135 135 0 0 1 58 -122" fill="none" stroke="#b0d0c9" opacity=".45"/>
+      <path d="M10 -135A135 135 0 0 1 58 -122" fill="none" stroke="#b0d0c9" opacity=".45" transform="rotate(30)"/>
+      <path d="M10 -135A135 135 0 0 1 58 -122" fill="none" stroke="#b0d0c9" opacity=".45" transform="rotate(60)"/>
+    </g>
+    <g id="spoke">
+      <path d="M-14 -21l6-65H8l6 65" fill="url(#edge)" stroke="#72451b" stroke-width="2"/>
+      <rect x="-11" y="-86" width="22" height="10" rx="4" fill="url(#edge)" stroke="#75451c"/>
+      <rect x="-9" y="-79" width="18" height="5" rx="2" fill="#62401d"/>
+      <rect x="-11" y="-51" width="22" height="9" rx="3" fill="url(#edge)" stroke="#75451c"/>
+      <rect x="-14" y="-46" width="28" height="13" rx="5" fill="url(#edge)" stroke="#75451c"/>
+    </g>
+    <g id="wheel">
+      <use href="#spoke"/><use href="#spoke" transform="rotate(60)"/>
+      <use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/>
+      <use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/>
+      <g fill="none">
+        <circle r="91" stroke="#7a441e" stroke-width="20"/>
+        <circle r="91" stroke="url(#brass)" stroke-width="16"/>
+        <circle r="97" stroke="#ffefba" stroke-width="1.5" stroke-dasharray="120 166"/>
+        <circle r="85" stroke="#965415" stroke-width="2" opacity=".65"/>
+      </g>
+      <circle r="40" fill="url(#brass)" stroke="#603814" stroke-width="2"/>
+      <circle r="34" fill="url(#steel)" stroke="#5b391e" stroke-width="2"/>
+      <circle r="26" fill="#102832" stroke="#779ba0" stroke-width="1.5"/>
+      <path d="M-4 0a9 9 0 1 1 8 0l4 15H-8Z" fill="url(#brass)"/>
+    </g>
+  </defs>
+  <circle cy="5" r="151" fill="#0b1e26" stroke="#395761" stroke-width="2"/>
+  <circle r="149" fill="url(#steel)" stroke="#92a9a6" stroke-width="2"/>
+  <circle r="145" fill="none" stroke="#102932" stroke-width="2"/>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+  <circle r="124" fill="url(#face)" stroke="#0c1e28" stroke-width="3"/>
+  <circle r="121" fill="none" stroke="url(#brass)" stroke-width="3"/>
+  <circle r="113" fill="none" stroke="#9eb9b4" stroke-width="6" stroke-dasharray="1 4.917"/>
+  <circle r="111" fill="none" stroke="#ffe197" stroke-width="11" stroke-dasharray="2 27.06"/>
+  <circle r="71" fill="none" stroke="#58757b" stroke-width="2"/>
+  <circle r="67" fill="none" stroke="#193641" stroke-width="2"/>
+  <g transform="rotate(15)">
+    <g transform="translate(4 7)" opacity=".68" style="filter:brightness(.1)"><use href="#wheel"/></g>
+    <use href="#wheel"/>
+  </g>
+</svg>

@@ -9,6 +9,7 @@
     "test": "node tests/validate-bank.js && node tests/fsrs-test.js && node tests/readiness-test.js",
     "test:coverage": "c8 --exclude tests --exclude tools --exclude dist --reporter=text --reporter=text-summary npm test",
     "test:browser": "tests/run-browser.sh",
+    "test:vault": "playwright test --config tests/vault.config.mjs",
     "serve": "node tests/serve.mjs 8082"
   },
   "devDependencies": {
