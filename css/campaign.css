@@ -1,0 +1,67 @@
+/* City route and district stamps */
+.district-banner,.district-map button {
+  display:flex; align-items:center; width:100%; gap:14px; padding:14px 18px;
+  border:1px solid var(--border); border-radius:14px; text-align:left;
+  background:var(--card); color:var(--text); font:inherit; box-shadow:var(--shadow);
+}
+.district-banner { margin:0 0 14px; }
+.district-banner svg,.district-map i { flex:none; color:var(--accent2); }
+.district-banner span,.district-map button span { display:grid; gap:3px; }
+.district-banner b,.district-map b { margin-left:auto; color:var(--accent); font-size:.9rem; }
+.district-banner strong,.district-map strong { font:bold 1.2rem/1.15 var(--display); }
+.district-banner small,.district-map small { font:600 .78rem var(--engraved); text-transform:uppercase; letter-spacing:.04em; color:var(--caption); }
+.district-banner:hover,.district-map button:enabled:hover { border-color:var(--accent); }
+.district-sky {
+  background:linear-gradient(90deg,var(--ink) 1%,#102f39b8 38%,transparent 78%), url('../icons/city.svg') right center/cover;
+  min-height:215px; color:#fff7db; border-radius:16px; padding:30px 26px; box-shadow:var(--shadow);
+}
+.district-sky h2 { font-size:1.8rem; width:62%; margin:12px 0 19px; }
+.district-sky button.btn { color:var(--ink); background:var(--gold); }
+.district-map { margin:24px 0; position:relative; display:grid; gap:18px; }
+.district-map::before { content:""; position:absolute; left:50%; inset-block:5%; border-left:3px dashed var(--accent2); }
+.district-map button { position:relative; z-index:1; width:83%; }
+.district-map button:nth-child(even) { justify-self:end; }
+.district-map i,.event-seal { display:grid; place-items:center; width:52px; aspect-ratio:1; border:3px double currentColor; border-radius:50%; }
+.district-map .current { background:var(--ink); color:#fff; border-color:var(--gold); }
+.district-map .current :is(i,b,small) { color:var(--gold); }
+.district-map .cleared i { color:var(--accent); background:var(--bg); }
+.district-map .locked { background:var(--bg); border-style:dashed; box-shadow:none; color:var(--caption); }
+.chest-paths,.medal-row,.door-clues { display:flex; align-items:stretch; gap:8px; margin:14px 0; }
+.chest-paths { align-items:center; flex-wrap:wrap; justify-content:space-around; padding:12px; border-radius:12px; border:1px solid var(--border); }
+.chest-paths .v-rank { font-size:1rem; }
+.calendar-grid { display:grid; grid-auto-flow:column; grid-template-rows:repeat(7,1fr); grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px; }
+.calendar-grid button { aspect-ratio:1; padding:0; border:0; border-radius:3px; background:color-mix(in srgb,var(--accent2) var(--density),var(--line)); }
+.calendar-grid [aria-pressed=true] { outline:2px solid var(--accent); }
+.vault .medal-row > *, .door-clues span {
+  flex:1; min-width:0; text-align:center; background:var(--bg); color:var(--caption); font-size:.84rem; padding:8px 3px; border-radius:7px;
+}
+.medal-row .earned,.door-clues span { background:var(--ink); color:var(--gold); }
+.door-clues b { display:block; font:bold 1.7rem var(--engraved); }
+.skill-tree { margin:24px 0 0 8px; border-left:3px solid var(--accent2); padding-left:20px; }
+.skill-tree section { position:relative; background:var(--card); border-radius:12px; border:1px solid var(--border); padding:16px; margin:16px 0; }
+.skill-tree section::before { content:""; position:absolute; top:32px; left:-22px; width:22px; height:3px; background:var(--accent2); }
+.skill-tree h2 { display:flex; align-items:center; gap:12px; margin:0; }
+.skill-tree svg { color:var(--accent); flex:none; }
+.skill-tree button.btn:enabled { background:var(--ink); color:var(--gold); }
+.proposed { display:block; padding:18px; border-radius:12px; background:var(--card); border:1px solid var(--border); color:var(--accent); margin:14px 0; }
+.swipe-zone { touch-action:pan-y; user-select:none; }
+.event-seal { width:145px; border-width:6px; padding:16px; margin:auto; color:var(--muted); background:var(--card); }
+.event-seal.earned { background:var(--ink); color:var(--gold); }
+.spin-ring { width:min(100%,280px); aspect-ratio:1; position:relative; margin:28px auto 18px; }
+.spin-ring > span { position:absolute; top:-20px; left:50%; transform:translateX(-50%); z-index:1; color:var(--warn); font-size:1.75rem; }
+.wheel-face { position:absolute; inset:0; transform:rotate(var(--spin)); border-radius:50%; color:#fff; border:6px double var(--gold); background:repeating-conic-gradient(from -30deg,#1e4853 0 60deg,#714b1d 60deg 120deg); }
+.wheel-face b { position:absolute; inset:0; text-align:center; padding-top:13%; transform:rotate(var(--a)); font-size:.86rem; }
+.wheel-face::before { content:""; inset:40%; position:absolute; border-radius:50%; background:var(--gold); border:4px double #392b0a; }
+@media(prefers-reduced-motion:no-preference) { .wheel-face { transition:transform 1.8s cubic-bezier(.18,.6,.25,1); } }
+@media(max-width:520px) {
+  .district-banner,.district-map button { padding:12px; gap:9px; }
+  .district-map button { width:96%; }
+  .district-banner strong,.district-map strong { font-size:1.03rem; }
+  .district-banner small,.district-map small { font-size:.68rem; }
+  .district-banner b,.district-map b { font-size:.8rem; }
+  .district-sky { background-position:74% center; padding:22px 16px; min-height:185px; background-size:cover; }
+  .district-sky h2 { font-size:1.4rem; }
+  .district-sky .v-label { color:white; text-shadow:1px 1px 2px #122c36; }
+  .medal-row { flex-wrap:wrap; gap:4px; }
+  .medal-row .btn { min-width:64px; }
+}
