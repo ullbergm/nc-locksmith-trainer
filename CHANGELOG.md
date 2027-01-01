@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.3.1...v1.4.0) (2027-01-01)
+
+
+### Features
+
+* add the Vault flashcard games and eight-district locksmith campaign ([a7e6573](https://github.com/ullbergm/nc-locksmith-trainer/commit/a7e65736f553377228cfcb4a70b10959b59bd9fe))
+
 ## [1.3.1](https://github.com/ullbergm/nc-locksmith-trainer/compare/v1.3.0...v1.3.1) (2026-12-06)
 
 
