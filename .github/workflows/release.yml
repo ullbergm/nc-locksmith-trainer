@@ -85,6 +85,34 @@ jobs:
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: tools/stage-site.sh "$TAG"
 
+      # Cloudflare challenges HTML navigation from hosted runners. Render the
+      # exact staged site here and check the live assets after deployment.
+      - name: Verify the staged campaign in Chromium
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          node tests/serve.mjs 8123 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8123/dist/version.txt
+          node <<'NODE'
+          const { chromium } = require('@playwright/test');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              const page = await browser.newPage({ serviceWorkers: 'block' });
+              const response = await page.goto('http://127.0.0.1:8123/dist/index.html#play');
+              assert.equal(response.status(), 200);
+              await page.locator('link[rel="manifest"][href="manifest.webmanifest"]').waitFor({ state: 'attached' });
+              await page.locator('.district-banner').waitFor();
+              await page.waitForFunction(tag => document.querySelector('#version')?.textContent === tag, process.env.TAG);
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -114,26 +142,10 @@ jobs:
             echo "::error::live version.txt is '$got', wanted '$want'"
             exit 1
           fi
-          # Check the deployed entry point in an actual browser. A raw
-          # homepage request from the runner can receive a bot challenge.
-          BASE="$base" node <<'NODE'
-          const { chromium } = require('@playwright/test');
-          const assert = require('node:assert/strict');
-          (async () => {
-            const browser = await chromium.launch();
-            try {
-              const page = await browser.newPage({ serviceWorkers: 'block' });
-              const response = await page.goto(process.env.BASE + '/index.html#play');
-              assert.equal(response.status(), 200);
-              await page.locator('link[rel="manifest"][href="manifest.webmanifest"]').waitFor({ state: 'attached' });
-              await page.locator('.district-banner').waitFor();
-              await page.waitForFunction(tag => document.querySelector('#version')?.textContent === tag, process.env.TAG);
-            } finally {
-              await browser.close();
-            }
-          })().catch(error => { console.error(error); process.exitCode = 1; });
-          NODE
-          curl -fsS "$base/sw.js?probe=$GITHUB_RUN_ID" | grep -Fq "const VERSION = '$want'"
+          for file in sw.js js/campaign.js; do
+            curl -fsS "$base/$file?probe=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/$(basename "$file")"
+            cmp "dist/$file" "$RUNNER_TEMP/$(basename "$file")"
+          done
           echo "live site serves $want"
 
       # Ship a signed copy of exactly what went live. These steps run after the
